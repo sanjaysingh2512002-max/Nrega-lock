@@ -1,41 +1,40 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Sanjay Admin</title>
+    <title>Sanjay Master Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
     <style>
-        body { font-family: sans-serif; background: #0e1117; color: white; text-align: center; padding: 20px; }
-        .box { background: #161b22; border: 1px solid #30363d; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; }
-        input, select { width: 90%; padding: 12px; margin: 10px 0; border-radius: 5px; border: 1px solid #30363d; background: #0d1117; color: white; }
-        button { width: 95%; padding: 12px; background: #238636; color: white; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; }
+        body { font-family: sans-serif; background: #0b0e14; color: #c9d1d9; text-align: center; padding: 20px; }
+        .box { background: #161b22; border: 1px solid #30363d; padding: 25px; border-radius: 12px; max-width: 450px; margin: auto; }
+        input, select { width: 90%; padding: 12px; margin: 12px 0; border-radius: 6px; border: 1px solid #30363d; background: #0d1117; color: white; }
+        button { width: 95%; padding: 14px; background: #238636; color: white; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; }
+        h2 { color: #58a6ff; }
     </style>
 </head>
 <body>
     <div class="box">
-        <h2>NREGA Lock Control</h2>
-        <p>Key: <b>Nrega83027</b></p>
-        <hr>
-        <label>Status:</label>
+        <h2>🔑 Master Key Generator</h2>
+        <input type="text" id="keyName" placeholder="Enter User Key Name">
         <select id="st"><option value="Active">Active</option><option value="Expired">Expired</option></select>
-        <label>Expiry Date:</label>
-        <input type="date" id="ex" value="2026-04-12">
-        <label>User HWID:</label>
-        <input type="text" id="hw" placeholder="none">
-        <button onclick="up()">UPDATE SYSTEM</button>
+        <input type="date" id="ex" value="2026-05-01">
+        <button onclick="save()">CREATE / UPDATE KEY</button>
     </div>
 <script>
     const config = { databaseURL: "https://sanjay-rk-default-rtdb.firebaseio.com" };
     firebase.initializeApp(config);
     const db = firebase.database();
-    function up() {
-        db.ref('Nrega83027').update({
+    function save() {
+        const name = document.getElementById('keyName').value;
+        if(!name) return alert("Key Name daalein!");
+        db.ref(name).set({
             Status: document.getElementById('st').value,
             expiry: document.getElementById('ex').value,
-            hwid: document.getElementById('hw').value
-        }).then(() => alert("Data Updated!"));
+            hwid: "none"
+        }).then(() => alert("Key '" + name + "' Ready!"));
     }
 </script>
 </body>
 </html>
+
